@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMK Transportation & Limo Service</title>
+  <meta name="description" content="NMK Transportation & Limo Service provides professional chauffeur, airport transfer, corporate transport, private charter and cross-border Singapore-Malaysia transportation services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071428;
+      --navy-2: #0d2342;
+      --gold: #d6a84f;
+      --gold-2: #f0cf7a;
+      --white: #ffffff;
+      --soft: #f6f7fb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --shadow: 0 18px 45px rgba(7,20,40,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Open Sans', Arial, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(7,20,40,.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--white); }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: Montserrat, sans-serif; font-weight: 800; letter-spacing: .4px; }
+    .brand-mark { width: 48px; height: 48px; border: 2px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold-2); font-size: 18px; background: radial-gradient(circle at 30% 30%, rgba(240,207,122,.18), transparent 48%); }
+    .brand span small { display:block; font-family:'Open Sans'; font-weight:600; color:#d7dde8; font-size:12px; letter-spacing:0; margin-top:-3px; }
+    .menu { display:flex; gap:22px; align-items:center; font-size:14px; color:#e8edf6; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 20px; border-radius:999px; font-weight:800; font-family: Montserrat, sans-serif; border:0; cursor:pointer; transition:.2s ease; }
+    .btn.gold { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color:#1b2432; box-shadow:0 12px 25px rgba(214,168,79,.32); }
+    .btn.gold:hover { transform: translateY(-2px); }
+    .btn.outline { border:1px solid rgba(255,255,255,.35); color:var(--white); }
+    .hero { position:relative; min-height: 690px; display:flex; align-items:center; color:var(--white); overflow:hidden; background:
+      linear-gradient(110deg, rgba(7,20,40,.95) 0%, rgba(7,20,40,.88) 43%, rgba(7,20,40,.35) 100%),
+      url('assets/hero-vehicle.svg') center right / cover no-repeat,
+      linear-gradient(135deg, #071428, #16365f);
+    }
+    .hero::after { content:""; position:absolute; inset:auto -10% -22% -10%; height:230px; background:var(--white); transform:rotate(-4deg); transform-origin:left; }
+    .hero-content { position:relative; z-index:2; max-width:740px; padding:92px 0 140px; }
+    .eyebrow { color:var(--gold-2); text-transform:uppercase; letter-spacing:2px; font-weight:800; font-size:13px; font-family:Montserrat, sans-serif; }
+    h1, h2, h3 { font-family: Montserrat, sans-serif; line-height:1.15; margin:0; }
+    h1 { font-size: clamp(40px, 6vw, 76px); margin:14px 0 20px; }
+    .hero p { font-size: clamp(17px, 2vw, 21px); color:#e3e9f4; max-width:690px; margin:0 0 30px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+    .trust { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .pill { padding:9px 14px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.14); border-radius:999px; font-size:14px; color:#edf2fb; }
+    section { padding:86px 0; }
+    .section-head { max-width:760px; margin:0 auto 42px; text-align:center; }
+    .section-head .eyebrow { color:var(--gold); }
+    .section-head h2 { font-size: clamp(30px, 4vw, 46px); color:var(--navy); margin:10px 0 14px; }
+    .section-head p { color:var(--muted); margin:0; font-size:17px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+    .card { background:var(--white); border:1px solid #e7eaf0; border-radius:24px; box-shadow: var(--shadow); overflow:hidden; }
+    .about-card { padding:34px; }
+    .about-card ul { padding-left:20px; margin-bottom:0; }
+    .visual { min-height:360px; background:url('assets/city-transfer.svg') center / cover no-repeat; }
+    .services { background:var(--soft); }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .service { padding:28px; border-radius:22px; background:var(--white); border:1px solid #e7eaf0; box-shadow:0 10px 28px rgba(7,20,40,.07); }
+    .icon { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:26px; background:#fff6df; margin-bottom:17px; }
+    .service h3 { font-size:20px; margin-bottom:8px; color:var(--navy); }
+    .service p { margin:0; color:var(--muted); }
+    .fleet-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .fleet-item { border-radius:24px; overflow:hidden; border:1px solid #e7eaf0; background:var(--white); box-shadow:0 10px 28px rgba(7,20,40,.07); }
+    .fleet-img { height:190px; background:#dce4ef; }
+    .fleet-img.one { background:url('assets/luxury-mpv.svg') center/cover no-repeat; }
+    .fleet-img.two { background:url('assets/private-van.svg') center/cover no-repeat; }
+    .fleet-img.three { background:url('assets/coach-bus.svg') center/cover no-repeat; }
+    .fleet-body { padding:22px; }
+    .fleet-body h3 { color:var(--navy); margin-bottom:6px; }
+    .fleet-body p { margin:0; color:var(--muted); }
+    .why { background:linear-gradient(135deg, var(--navy), var(--navy-2)); color:var(--white); }
+    .why .section-head h2, .why .section-head p { color:var(--white); }
+    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .why-box { padding:22px; border-radius:18px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); }
+    .why-box strong { display:block; font-family:Montserrat, sans-serif; margin-top:8px; }
+    .booking { background:var(--soft); }
+    .booking-box { display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center; padding:34px; border-radius:28px; background:var(--white); box-shadow:var(--shadow); border:1px solid #e7eaf0; }
+    .steps { margin:18px 0 0; padding-left:22px; }
+    .contact-card { background:linear-gradient(135deg, var(--navy), #102b50); color:var(--white); padding:28px; border-radius:24px; }
+    .contact-card a { color:var(--gold-2); font-weight:700; }
+    footer { background:#050d19; color:#cfd7e5; padding:28px 0; text-align:center; font-size:14px; }
+    .floating-wa { position:fixed; right:22px; bottom:22px; z-index:80; width:62px; height:62px; border-radius:50%; background:#25D366; color:#fff; display:grid; place-items:center; box-shadow:0 12px 28px rgba(0,0,0,.25); font-size:32px; border:4px solid white; }
+    @media (max-width: 860px) {
+      .menu { display:none; }
+      .hero { min-height:auto; }
+      .about-grid, .booking-box { grid-template-columns:1fr; }
+      .service-grid, .fleet-grid { grid-template-columns:1fr; }
+      .why-grid { grid-template-columns:1fr 1fr; }
+      section { padding:66px 0; }
+      .hero-content { padding:74px 0 110px; }
+    }
+    @media (max-width: 520px) {
+      .why-grid { grid-template-columns:1fr; }
+      .brand span { font-size:14px; }
+      .btn { width:100%; }
+      .floating-wa { width:56px; height:56px; right:16px; bottom:16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="NMK Transportation & Limo Service home">
+        <div class="brand-mark">NMK</div>
+        <span>NMK Transportation <small>& Limo Service</small></span>
+      </a>
+      <nav class="menu" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+        <a class="btn gold" href="https://wa.me/6581109526?text=Hello%20NMK%20Transportation%20%26%20Limo%20Service.%20I%20would%20like%20to%20enquire%20about%20transportation%20services." target="_blank" rel="noopener">WhatsApp Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">Professional Chauffeur & Transport Services</div>
+        <h1>Reliable Transportation for Business, Travel & Events</h1>
+        <p>NMK Transportation & Limo Service provides safe, comfortable and punctual private transport for airport transfers, corporate clients, private charter, events and Singapore–Malaysia travel.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="https://wa.me/6581109526?text=Hello%20NMK%20Transportation%20%26%20Limo%20Service.%20I%20would%20like%20to%20make%20a%20booking.%20Pickup%3A%20%20Destination%3A%20%20Date%2FTime%3A%20%20Passengers%3A" target="_blank" rel="noopener">📲 Book via WhatsApp</a>
+          <a class="btn outline" href="mailto:nmktransportlimo@gmail.com">Email for Quotation</a>
+        </div>
+        <div class="trust">
+          <span class="pill">Airport Transfers</span>
+          <span class="pill">Corporate Transport</span>
+          <span class="pill">Private Charter</span>
+          <span class="pill">Singapore–Malaysia</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="card visual" role="img" aria-label="Professional city transportation illustration"></div>
+        <div class="card about-card">
+          <div class="eyebrow">About Us</div>
+          <h2>Comfortable, Safe & Professional Journeys</h2>
+          <p>At NMK Transportation & Limo Service, we are committed to providing reliable and professional transportation solutions for corporate clients, business travelers, tourists and private customers.</p>
+          <ul>
+            <li>Clean and comfortable vehicles</li>
+            <li>Professional and punctual drivers</li>
+            <li>Easy booking through WhatsApp</li>
+            <li>Suitable for private, corporate and event transport</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Services</div>
+          <h2>Transportation Solutions for Every Occasion</h2>
+          <p>Whether you need a single airport pickup or full-day transport for a delegation, NMK is ready to assist.</p>
+        </div>
+        <div class="service-grid">
+          <div class="service"><div class="icon">✈️</div><h3>Airport Transfers</h3><p>Pickup and drop-off services for Changi Airport, Senai Airport and other travel points.</p></div>
+          <div class="service"><div class="icon">🏢</div><h3>Corporate Transport</h3><p>Executive transfers for meetings, conferences, office visits and business events.</p></div>
+          <div class="service"><div class="icon">🚐</div><h3>Private Charter</h3><p>Hourly, half-day and full-day private vehicle charter for flexible travel plans.</p></div>
+          <div class="service"><div class="icon">🇸🇬</div><h3>Singapore–Malaysia Transfers</h3><p>Convenient cross-border transportation between Singapore and Malaysia destinations.</p></div>
+          <div class="service"><div class="icon">🎉</div><h3>Events & Weddings</h3><p>Transport for guests, VIPs, wedding parties, company events and special occasions.</p></div>
+          <div class="service"><div class="icon">👨‍✈️</div><h3>Chauffeur Service</h3><p>Professional driver service for clients who value comfort, privacy and reliability.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Fleet</div>
+          <h2>Vehicles for Small and Large Groups</h2>
+          <p>Vehicle availability may vary. Contact us through WhatsApp for the best option for your passenger count and itinerary.</p>
+        </div>
+        <div class="fleet-grid">
+          <div class="fleet-item"><div class="fleet-img one"></div><div class="fleet-body"><h3>Luxury MPV</h3><p>Comfortable option for airport transfers, business clients and VIP travel.</p></div></div>
+          <div class="fleet-item"><div class="fleet-img two"></div><div class="fleet-body"><h3>Private Van</h3><p>Suitable for families, small groups, luggage transfers and private tours.</p></div></div>
+          <div class="fleet-item"><div class="fleet-img three"></div><div class="fleet-body"><h3>Mini Coach / Coach</h3><p>Ideal for corporate groups, delegations, events and group transfers.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why Choose NMK?</div>
+          <h2>Service You Can Count On</h2>
+          <p>Our goal is to make every journey smooth, safe and worry-free.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-box">✅<strong>Professional Drivers</strong></div>
+          <div class="why-box">✅<strong>Reliable & Punctual</strong></div>
+          <div class="why-box">✅<strong>Clean Vehicles</strong></div>
+          <div class="why-box">✅<strong>Easy WhatsApp Booking</strong></div>
+          <div class="why-box">✅<strong>Corporate Friendly</strong></div>
+          <div class="why-box">✅<strong>Private Bookings</strong></div>
+          <div class="why-box">✅<strong>Airport Transfers</strong></div>
+          <div class="why-box">✅<strong>Competitive Rates</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container booking-box">
+        <div>
+          <div class="eyebrow">How to Book</div>
+          <h2>Book Easily Through WhatsApp</h2>
+          <p>Click the WhatsApp button and send us your trip details. We will assist with vehicle options and quotation.</p>
+          <ol class="steps">
+            <li>Share pickup and destination.</li>
+            <li>Provide date, time and passenger count.</li>
+            <li>Receive quotation and confirm your booking.</li>
+          </ol>
+          <br>
+          <a class="btn gold" href="https://wa.me/6581109526?text=Hello%20NMK%20Transportation%20%26%20Limo%20Service.%20I%20would%20like%20to%20make%20a%20booking.%20Pickup%3A%20%20Destination%3A%20%20Date%2FTime%3A%20%20Passengers%3A" target="_blank" rel="noopener">📲 Book Now via WhatsApp</a>
+        </div>
+        <div class="contact-card" id="contact">
+          <h3>Contact NMK</h3>
+          <p><strong>WhatsApp:</strong><br><a href="https://wa.me/6581109526" target="_blank" rel="noopener">+65 8110 9526</a></p>
+          <p><strong>Email:</strong><br><a href="mailto:nmktransportlimo@gmail.com">nmktransportlimo@gmail.com</a></p>
+          <p><strong>Services:</strong><br>Airport Transfers • Corporate Transport • Private Charter • Events • Singapore–Malaysia Transfers</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 NMK Transportation & Limo Service. All Rights Reserved.</div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/6581109526?text=Hello%20NMK%20Transportation%20%26%20Limo%20Service.%20I%20would%20like%20to%20enquire%20about%20transportation%20services." target="_blank" rel="noopener" aria-label="Chat with NMK on WhatsApp">☏</a>
+</body>
+</html>
