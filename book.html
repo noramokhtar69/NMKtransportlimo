@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now | NMK Transport Limo Singapore</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#f4f6fb;color:#111}
+  .header{background:#000;padding:16px;text-align:center}
+  .header img{max-width:220px;width:80%}
+  .hero{background:linear-gradient(180deg,#dbeafe,#fff);padding:20px;text-align:center}
+  .hero h1{margin:8px 0 4px;font-size:24px}
+  .hero p{margin:0;color:#555}
+  .card{background:#fff;margin:16px;padding:16px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+  label{font-weight:700;font-size:13px;display:block;margin-top:12px}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+  .trip{display:flex;gap:8px;margin-top:8px}
+  .trip button{flex:1;padding:12px;border:2px solid #ddd;background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
+  .trip button.active{background:#0b2a5b;color:#fff;border-color:#0b2a5b}
+  .vehicle{border:2px solid #e5e5e5;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer}
+  .vehicle.selected{border-color:#0b2a5b;background:#eef3ff}
+  .vehicle b{font-size:15px}
+  .vehicle span{color:#555;font-size:13px}
+  .price{font-size:22px;font-weight:800;color:#0b2a5b}
+  .terms{font-size:13px;line-height:1.6;color:#444;background:#fff8e1;padding:12px;border-radius:10px;margin-top:12px}
+  .wa{display:block;text-align:center;background:#25D366;color:#fff;padding:16px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;margin-top:14px}
+  .small{font-size:12px;color:#777;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <!-- Replace src with your logo file -->
+  <img src="logo.png" alt="NMK Transportation & Limo Service">
+</div>
+
+<div class="hero">
+  <h1>Book Your Ride in Singapore</h1>
+  <p>Firm Flat Rate • No Hidden Charges • Book like Grab</p>
+</div>
+
+<div class="card">
+  <label>Pickup Location</label>
+  <input id="pickup" placeholder="e.g. Changi Airport Terminal 2" value="Changi Airport Terminal 2">
+  <label>Drop-off Location</label>
+  <input id="dropoff" placeholder="e.g. Marina Bay Cruise Centre" value="Marina Bay Cruise Centre">
+  <label>Date</label>
+  <input id="date" type="date">
+  <label>Time</label>
+  <input id="time" type="time" value="10:00">
+  <label id="flightLabel">Flight Landing Time (for Arrival)</label>
+  <input id="flight" type="time">
+
+  <label>Trip Type</label>
+  <div class="trip">
+    <button type="button" class="tripBtn active" data-type="Arrival">Arrival</button>
+    <button type="button" class="tripBtn" data-type="Transfer">Transfer</button>
+    <button type="button" class="tripBtn" data-type="Disposal">Disposal</button>
+  </div>
+
+  <label>Extra Stops (+$10 per stop)</label>
+  <select id="extraStops">
+    <option value="0">0 extra stop - $0</option>
+    <option value="1">1 extra stop - +$10</option>
+    <option value="2">2 extra stops - +$20</option>
+    <option value="3">3 extra stops - +$30</option>
+  </select>
+
+  <label id="hoursLabel" style="display:none">Disposal Hours (Min 4 hrs)</label>
+  <select id="hours" style="display:none">
+    <option value="4">4 hours</option><option value="5">5 hours</option>
+    <option value="6">6 hours</option><option value="8">8 hours</option>
+    <option value="10">10 hours</option>
+  </select>
+
+  <label>Choose Your Vehicle — Firm Price</label>
+  <div id="vehicles"></div>
+
+  <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+    <span>Total Estimate:</span><span class="price" id="totalPrice">$70</span>
+  </div>
+  <div id="breakdown" style="font-size:13px;color:#555;margin-top:6px"></div>
+
+  <a id="waBtn" class="wa" href="#" target="_blank">Book Now on WhatsApp → +65 8110 9526</a>
+  <div class="small">Tapping will open WhatsApp with all your trip details pre-filled</div>
+
+  <div class="terms">
+    <b>Good To Know — NMK Terms</b><br>
+    • Firm flat rate, NOT based on distance<br>
+    • Disposal / Chartered: Min 4 hours<br>
+    • Midnight surcharge: +$10 (11:30pm - 7am)<br>
+    • Extra stop: +$10 per additional pickup / drop-off<br>
+    • <b>Arrival:</b> 60 mins grace from flight landing time<br>
+    • <b>Other trips:</b> 15 mins grace<br>
+    • After grace: Waiting $15 per 15-min block<br>
+    • Payment: Cash / PayNow
+  </div>
+</div>
+
+<script>
+const prices = {
+  "Alphard / Vellfire (6-Seater)": {Arrival:70, Transfer:60, Disposal:50},
+  "Toyota Hiace (13-Seater)": {Arrival:80, Transfer:70, Disposal:55},
+  "23-Seater Coach": {Arrival:140, Transfer:120, Disposal:80},
+  "45-Seater Coach": {Arrival:160, Transfer:150, Disposal:90},
+};
+let tripType = "Arrival";
+let selectedVehicle = "Alphard / Vellfire (6-Seater)";
+
+function renderVehicles(){
+  const wrap = document.getElementById('vehicles');
+  wrap.innerHTML = "";
+  Object.keys(prices).forEach(v=>{
+    const p = prices[v];
+    const div = document.createElement('div');
+    div.className = "vehicle" + (v===selectedVehicle ? " selected" : "");
+    div.innerHTML = `<b>${v}</b><br><span>Arrival $${p.Arrival} • Transfer $${p.Transfer} • Disposal $${p.Disposal}/hr</span>`;
+    div.onclick = ()=>{selectedVehicle=v; renderVehicles(); updatePrice();};
+    wrap.appendChild(div);
+  });
+}
+function isMidnight(){
+  const t = document.getElementById('time').value;
+  if(!t) return false;
+  const [h,m] = t.split(':').map(Number);
+  const mins = h*60+m;
+  return mins >= 23*60+30 || mins < 7*60;
+}
+function updatePrice(){
+  const base = prices[selectedVehicle][tripType];
+  const extra = parseInt(document.getElementById('extraStops').value||0)*10;
+  const hours = tripType==="Disposal" ? parseInt(document.getElementById('hours').value||4) : 1;
+  const midnight = isMidnight() ? 10 : 0;
+  let total = tripType==="Disposal" ? base*hours : base;
+  total += extra + midnight;
+  document.getElementById('totalPrice').innerText = "$"+total + (tripType==="Disposal" ? ` for ${hours} hrs` : "");
+  document.getElementById('breakdown').innerText =
+    `Base $${tripType==="Disposal" ? base+" x "+hours+" hrs = $"+(base*hours) : base} + Extra stops $${extra} + Midnight $${midnight}`;
+
+  const pickup = document.getElementById('pickup').value;
+  const dropoff = document.getElementById('dropoff').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+  const flight = document.getElementById('flight').value;
+  const msg = `Hi NMK, I want to book ${selectedVehicle}, Trip: ${tripType}, Pickup: ${pickup}, Drop-off: ${dropoff}, Date: ${date}, Time: ${time}` +
+    (tripType==="Arrival" && flight ? `, Flight Landing: ${flight}` : "") +
+    (tripType==="Disposal" ? `, Hours: ${hours}` : "") +
+    `, Extra stops: ${document.getElementById('extraStops').value} (+$${extra}), Total Estimate: $${total}` +
+    (midnight? ` (incl. +$10 midnight)` : "");
+  document.getElementById('waBtn').href = "https://wa.me/6581109526?text=" + encodeURIComponent(msg);
+}
+document.querySelectorAll('.tripBtn').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.tripBtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    tripType = b.dataset.type;
+    const showHours = tripType==="Disposal";
+    document.getElementById('hours').style.display = showHours ? "block":"none";
+    document.getElementById('hoursLabel').style.display = showHours ? "block":"none";
+    updatePrice();
+  }
+});
+["pickup","dropoff","date","time","flight","extraStops","hours"].forEach(id=>{
+  document.getElementById(id).addEventListener('input', updatePrice);
+});
+document.getElementById('date').valueAsDate = new Date();
+renderVehicles(); updatePrice();
+</script>
+</body>
+</html>
